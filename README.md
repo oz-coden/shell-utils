@@ -23,6 +23,22 @@ if [[ -r "$HOME/.local/share/shell-utils/init.bash" ]]; then
 fi
 ```
 
+## ヘルプと診断
+
+| コマンド | 動作 |
+|---|---|
+| `shell-utils-help` | 登録されたコマンドを分類別に表示 |
+| `shell-utils-help go-sage` | 指定したコマンドの使い方を表示 |
+| `shell-utils-doctor` | 依存コマンドの有無と sage 環境の有効化を確認 |
+| `shell-utils-version` | インストール先の Git コミットとブランチを表示 |
+| `shell-utils-update` | 手動で更新し、現在のシェルに反映 |
+
+全コマンドで先頭の `-h` と `--help` は処理を実行せずに使い方を表示する。Sage 本体のヘルプを見るには `go-sage -- --help` を使う。
+
+対話型 Bash でプログラム補完（progcomp）が有効な場合、`shell-utils-help` の後で Tab を押すとコマンド名を補完できる。`go-sage` と `sage-once` では起動オプションや `-n` に続く選択肢も補完できる。
+
+診断はサブシェルで実行する。コマンドの検出には PATH を使うため、実際の起動可否やネットワーク情報の閲覧権限までは検証しない。未導入の任意機能は結果に表示し、診断自体は正常終了する。
+
 ## Linux 用の独立コマンド
 
 init.bash は bin/ を PATH の末尾に一度だけ追加する。各コマンドは Conda や SageMath のない環境でも bin/ から直接実行できる。Ubuntu では Bash、coreutils、util-linux、procps、awk、iproute2 を使用する。

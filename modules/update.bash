@@ -1,4 +1,5 @@
 shell-utils-update() {
+    if _shell_utils_is_help "$@"; then shell-utils-help shell-utils-update; return; fi
     if (( $# )); then
         echo 'Usage: shell-utils-update' >&2
         return 2
@@ -27,3 +28,4 @@ shell-utils-update() {
     source "$repo/init.bash" || return
     echo 'shell-utils: Reloaded in this shell.'
 }
+_shell_utils_register General shell-utils-update 'shell-utils-update' 'Fast-forward main from origin and reload this shell.'

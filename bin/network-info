@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -u
 case ${1-} in
-    -h|--help) echo 'Usage: network-info'; exit ;;
+    -h|--help) printf 'Usage: network-info\nShow interfaces, routes and DNS settings.\n'; exit ;;
 esac
 if (( $# )); then echo 'Usage: network-info' >&2; exit 2; fi
 

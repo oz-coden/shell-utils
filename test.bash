@@ -71,4 +71,29 @@ done
     unset -f sage
     expect_missing sage-calc '2^10'
 )
+[[ ${#_shell_utils_names[@]} == 17 ]]
+for cmd in "${_shell_utils_names[@]}"; do
+    [[ $(shell-utils-help "$cmd") == "Usage: $cmd"* ]]
+    for flag in -h --help; do
+        [[ $("$cmd" "$flag") == "Usage: $cmd"* ]]
+    done
+done
+(
+    conda() { echo "Unexpected conda invocation" >&2; exit 1; }
+    exit-conda --help >/dev/null
+    go-sage -h >/dev/null
+    [[ $CONDA_SHLVL == 1 ]]
+    CONDA_DEFAULT_ENV=sage
+    [[ $(go-sage -- --help) == '<--help>' ]]
+    [[ $(shell-utils-doctor) == *'[OK]      SageMath'* ]]
+    unset -f conda
+    [[ $(shell-utils-doctor) == *'[SKIPPED]'* ]]
+)
+COMP_CWORD=1
+COMP_WORDS=(shell-utils-help sage-ca)
+_shell_utils_complete
+[[ ${COMPREPLY[*]} == sage-calc ]]
+COMP_WORDS=(go-sage --l)
+_shell_utils_complete
+[[ ${COMPREPLY[*]} == --lab ]]
 echo PASS

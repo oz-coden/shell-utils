@@ -19,12 +19,15 @@ _shell_utils_activate() {
 }
 
 conda-status() {
+    if _shell_utils_is_help "$@"; then shell-utils-help conda-status; return; fi
+    if (( $# )); then echo "Usage: conda-status" >&2; return 2; fi
     _shell_utils_require conda || return
     printf 'Environment: %s\nLevel: %s\nPrefix: %s\n' \
         "${CONDA_DEFAULT_ENV:-none}" "${CONDA_SHLVL:-0}" "${CONDA_PREFIX:--}"
 }
 
 conda-once() (
+    if _shell_utils_is_help "$@"; then shell-utils-help conda-once; return; fi
     if (( $# < 2 )) || [[ -z $1 ]]; then
         echo 'Usage: conda-once ENV COMMAND [ARGS...]' >&2
         return 2
@@ -36,6 +39,8 @@ conda-once() (
 )
 
 exit-conda() {
+    if _shell_utils_is_help "$@"; then shell-utils-help exit-conda; return; fi
+    if (( $# )); then echo "Usage: exit-conda" >&2; return 2; fi
     _shell_utils_conda || return
     local level
     while (( ${CONDA_SHLVL:-0} > 0 )); do
@@ -47,3 +52,6 @@ exit-conda() {
         fi
     done
 }
+_shell_utils_register Conda conda-status 'conda-status' 'Show environment name, level and prefix.'
+_shell_utils_register Conda conda-once 'conda-once ENV COMMAND [ARGS...]' 'Run a command in a temporary Conda environment.'
+_shell_utils_register Conda exit-conda 'exit-conda' 'Deactivate all Conda environments.'

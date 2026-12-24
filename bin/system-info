@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -eu
 case ${1-} in
-    -h|--help) echo 'Usage: system-info'; exit ;;
+    -h|--help) printf 'Usage: system-info\nShow OS, CPU, memory and filesystem usage.\n'; exit ;;
 esac
-if (( $# )); then echo 'Usage: system-info' >&2; exit 2; fi
+if (( $# )); then printf 'Usage: system-info\nShow OS, CPU, memory and filesystem usage.\n' >&2; exit 2; fi
 
 for cmd in uname awk nproc free df; do
     if ! command -v "$cmd" >/dev/null; then

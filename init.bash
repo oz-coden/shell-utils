@@ -5,9 +5,13 @@ _shell_utils_load() {
     if [[ $root == */* ]]; then root=${root%/*}; else root=.; fi
     root=$(CDPATH= cd -- "${root:-/}" && pwd -P) || return
     source "$root/modules/check.bash" || return
+    source "$root/modules/help.bash" || return
+    source "$root/modules/diagnostics.bash" || return
     source "$root/modules/update.bash" || return
     source "$root/modules/conda.bash" || return
     source "$root/modules/sage.bash" || return
+    source "$root/modules/system.bash" || return
+    source "$root/modules/completion.bash" || return
     case ":${PATH:-}:" in
         *":$root/bin:"*) ;;
         *) export PATH="${PATH:+$PATH:}$root/bin" ;;
