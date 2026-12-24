@@ -12,6 +12,9 @@ conda() {
     esac
 }
 sage() { [[ $CONDA_DEFAULT_ENV == sage ]] && printf '<%s>' "$@"; }
+jupyter-server() { :; }
+jupyter-notebook() { :; }
+jupyter-lab() { :; }
 jupyter() { sage "$@"; }
 python() { sage "$@"; }
 sage-once --cli -q >/dev/null
@@ -31,7 +34,7 @@ done
 sage-info >/dev/null
 conda-once sage sage >/dev/null
 [[ $CONDA_DEFAULT_ENV == other ]]
-if conda-once missing true; then exit 1; else [[ $? == 7 ]]; fi
+if conda-once missing true 2>/dev/null; then exit 1; else [[ $? == 7 ]]; fi
 activate-sage
 activate-sage
 [[ $CONDA_SHLVL == 2 ]]
@@ -50,4 +53,22 @@ for port in 0 65536 08 '80 or 90'; do
     if port-check "$port" 2>/dev/null; then exit 1; else [[ $? == 2 ]]; fi
 done
 [[ $(sage-once -n jupyterlab) == '<lab><--no-browser>' ]]
+(
+    unset -f conda
+    unset CONDA_DEFAULT_ENV
+    PATH=/nonexistent
+    expect_missing() {
+        local msg
+        if msg=$("$@" 2>&1); then exit 1; else [[ $? == 127 ]]; fi
+        [[ $msg == shell-utils:* && $msg != *$'\n'* ]]
+    }
+    expect_missing go-sage
+    expect_missing conda-status
+    CONDA_DEFAULT_ENV=sage
+    unset -f jupyter-lab
+    expect_missing go-sage --lab
+    [[ $(go-sage -cli -q) == '<-q>' ]]
+    unset -f sage
+    expect_missing sage-calc '2^10'
+)
 echo PASS

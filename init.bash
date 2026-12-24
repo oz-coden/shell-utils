@@ -1,7 +1,10 @@
 # Source after conda init.
 _shell_utils_load() {
     local root
-    root=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P) || return
+    root=${BASH_SOURCE[0]}
+    if [[ $root == */* ]]; then root=${root%/*}; else root=.; fi
+    root=$(CDPATH= cd -- "${root:-/}" && pwd -P) || return
+    source "$root/modules/check.bash" || return
     source "$root/modules/conda.bash" || return
     source "$root/modules/sage.bash" || return
     case ":${PATH:-}:" in

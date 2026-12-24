@@ -1,6 +1,6 @@
 # shell-utils
 
-WSL / Ubuntu の対話用 Bash 関数。Bash、初期化済みの Conda、SageMath と Jupyter Notebook / Server が入った sage 環境を想定する。Lab は任意。
+WSL / Ubuntu 用の Bash 関数と Linux 診断コマンド。必要な機能だけを利用できる。Conda や SageMath がなくても初期化と診断コマンドの利用が可能。
 
 ## 導入
 
@@ -12,6 +12,8 @@ git clone https://github.com/oz-coden/shell-utils.git ~/.local/share/shell-utils
 cd ~/.local/share/shell-utils
 bash test.bash
 source ./init.bash
+system-info
+# sage 環境がある場合のみ
 sage-info
 sage-calc '2^10'
 ```
@@ -59,7 +61,7 @@ sage-list は認証トークンを含み得る。出力を共有しない。一�
 
 ## 管理
 
-init.bash は modules/conda.bash と modules/sage.bash のみを順に読み込む。新規モジュールは明示的に登録する。端末固有の設定はリポジトリ外に置く。変更後は bash test.bash と git diff で確認してコミットする。
+init.bash は modules/check.bash、modules/conda.bash、modules/sage.bashを順に読み込む。新規モジュールは明示的に登録する。端末固有の設定はリポジトリ外に置く。変更後は bash test.bash と git diff で確認してコミットする。
 
 ## Linux 用の独立コマンド
 
@@ -71,8 +73,21 @@ init.bash は bin/ を PATH の末尾に一度だけ追加する。各コマン�
 | network-info | インターフェースと IP アドレス、IPv4/IPv6 経路、DNS 設定 |
 | port-check 8888 | 指定ローカルポートの TCP 待受と未接続 UDP ソケット、参照可能なプロセス名と PID |
 
-network-info は外部サービスに問い合わせない。resolvectl が使える場合はリンク別の DNS も表示する。ip の取得に失敗した場合は残りの項目を表示して終了コード 1 を返す。
+awk がない場合は 127 を返す。network-info は外部サービスに問い合わせない。resolvectl が使える場合はリンク別の DNS も表示する。ip の取得に失敗した場合は残りの項目を表示して終了コード 1 を返す。
 
 port-check は該当なしでも照会成功なら 0、不正なポート番号は 2 を返す。他ユーザーのプロセス情報は権限によって省略される。WSL 内から見える範囲が対象で、Windows 側のポートの空きは保証しない。
 
 診断結果には内部アドレスやマウント先などが含まれる。公開前に内容を確認する。
+
+## 依存関係とエラー
+
+読み込み時には環境を切り替えず、実行する機能に必要なコマンドをその都度確認する。Conda 環境の操作には Bash の Conda 初期化が必要。Sage 関連の関数は sage という名前の環境を使う。
+
+- CLI と計算には sage が必要。Jupyter は不要。
+- Notebook、Lab、サーバー管理では jupyter と、それぞれ jupyter-notebook、jupyter-lab、jupyter-server を使用する。
+- 必須コマンドが見つからない場合、関数は標準エラーに理由を表示して 127 を返す。環境の有効化に失敗した場合は元の終了コードを返す。詳細の確認には conda activate sage を直接実行する。
+- port-check には ss が必要。network-info は ip がなくても DNS 設定を表示する。
+
+## License
+
+[MIT](LICENSE) © 2026 oz-coden

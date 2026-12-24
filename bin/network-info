@@ -5,6 +5,13 @@ case ${1-} in
 esac
 if (( $# )); then echo 'Usage: network-info' >&2; exit 2; fi
 
+for cmd in awk; do
+    if ! command -v "$cmd" >/dev/null; then
+        echo "network-info: $cmd が見つからないため実行できません。" >&2
+        exit 127
+    fi
+done
+
 status=0
 if command -v ip >/dev/null; then
     printf 'Interfaces\n'
