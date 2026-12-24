@@ -4,7 +4,8 @@ mkcd() {
     _shell_utils_require mkdir || return
     local dir=$1
     [[ $dir == /* ]] || dir=./$dir
-    mkdir -p -- "$dir" && CDPATH='' builtin cd -- "$dir"
+    mkdir -p -- "$dir" || return
+    CDPATH='' builtin cd -- "$dir" || return
 }
 
 shell-utils-uninstall() {
