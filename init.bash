@@ -5,6 +5,7 @@ _shell_utils_load() {
     if [[ $root == */* ]]; then root=${root%/*}; else root=.; fi
     root=$(CDPATH= cd -- "${root:-/}" && pwd -P) || return
     source "$root/modules/check.bash" || return
+    source "$root/modules/update.bash" || return
     source "$root/modules/conda.bash" || return
     source "$root/modules/sage.bash" || return
     case ":${PATH:-}:" in
