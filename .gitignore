@@ -1,0 +1,6 @@
+# Local configuration and test output
+.env
+.env.*
+/local/
+*.local.bash
+*.log
