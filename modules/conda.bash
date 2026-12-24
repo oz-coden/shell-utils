@@ -1,7 +1,7 @@
 _shell_utils_conda() {
     _shell_utils_require conda || return
     if ! declare -F conda >/dev/null; then
-        echo 'shell-utils: Conda が未初期化です。conda init bash の実行後に Bash を開き直してください。' >&2
+        echo 'shell-utils: Conda is not initialized. Run "conda init bash" and restart Bash.' >&2
         return 1
     fi
 }
@@ -13,7 +13,7 @@ _shell_utils_activate() {
         return 0
     else
         rc=$?
-        printf 'shell-utils: Conda 環境 %q を有効化できません。conda env list で確認してください。\n' "$1" >&2
+        printf 'shell-utils: Could not activate Conda environment %q. Check "conda env list".\n' "$1" >&2
         return "$rc"
     fi
 }

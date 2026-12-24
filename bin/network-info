@@ -7,7 +7,7 @@ if (( $# )); then echo 'Usage: network-info' >&2; exit 2; fi
 
 for cmd in awk; do
     if ! command -v "$cmd" >/dev/null; then
-        echo "network-info: $cmd が見つからないため実行できません。" >&2
+        echo "network-info: Required command not found: $cmd." >&2
         exit 127
     fi
 done

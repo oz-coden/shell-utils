@@ -7,7 +7,7 @@ if (( $# )); then echo 'Usage: system-info' >&2; exit 2; fi
 
 for cmd in uname awk nproc free df; do
     if ! command -v "$cmd" >/dev/null; then
-        echo "system-info: $cmd が見つからないため実行できません。" >&2
+        echo "system-info: Required command not found: $cmd." >&2
         exit 127
     fi
 done
