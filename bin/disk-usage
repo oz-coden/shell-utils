@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -eo pipefail
+usage='Usage: disk-usage [DIRECTORY] [COUNT]'
+case ${1-} in -h|--help) echo "$usage"; exit ;; esac
+dir=${1-.}
+count=${2-10}
+if (( $# > 2 )) || [[ ! -d $dir || ! $count =~ ^[1-9][0-9]{0,5}$ ]]; then
+    echo "$usage" >&2; exit 2
+fi
+for cmd in du sort numfmt; do
+    command -v "$cmd" >/dev/null || { echo "Missing $cmd (GNU coreutils)" >&2; exit 127; }
+done
+CDPATH='' cd -P -- "$dir" || exit 1
+du -x -B1 --max-depth=1 -0 . | sort -znr | {
+    n=0
+    while IFS= read -r -d '' row; do
+        name=${row#*$'\t'}
+        if [[ $name != . ]] && (( n < count )); then
+            printf '%8s  %q\n' "$(numfmt --to=iec-i --suffix=B "${row%%$'\t'*}")" "${name#./}"
+            (( ++n ))
+        fi
+    done
+}

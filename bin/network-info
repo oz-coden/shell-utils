@@ -5,12 +5,10 @@ case ${1-} in
 esac
 if (( $# )); then echo 'Usage: network-info' >&2; exit 2; fi
 
-for cmd in awk; do
-    if ! command -v "$cmd" >/dev/null; then
-        echo "network-info: Required command not found: $cmd." >&2
-        exit 127
-    fi
-done
+if ! command -v awk >/dev/null; then
+    echo "network-info: Required command not found: awk." >&2
+    exit 127
+fi
 
 status=0
 if command -v ip >/dev/null; then

@@ -56,6 +56,7 @@ done
 (
     unset -f conda
     unset CONDA_DEFAULT_ENV
+    # shellcheck disable=SC2123 # Simulate a minimal installation.
     PATH=/nonexistent
     expect_missing() {
         local msg
@@ -71,7 +72,7 @@ done
     unset -f sage
     expect_missing sage-calc '2^10'
 )
-[[ ${#_shell_utils_names[@]} == 17 ]]
+[[ ${#_shell_utils_names[@]} == 22 ]]
 for cmd in "${_shell_utils_names[@]}"; do
     [[ $(shell-utils-help "$cmd") == "Usage: $cmd"* ]]
     for flag in -h --help; do

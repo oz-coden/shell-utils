@@ -1,0 +1,17 @@
+name: Shell checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: shellcheck -s bash -S warning *.bash modules/*.bash bin/* tests/*.bash
+      - run: bash test.bash
+      - run: bash tests/integration.bash

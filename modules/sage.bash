@@ -3,6 +3,7 @@ _shell_utils_jupyter() {
     jupyter "$@"
 }
 
+# shellcheck disable=SC2120 # Public function accepts --help.
 activate-sage() {
     if _shell_utils_is_help "$@"; then shell-utils-help activate-sage; return; fi
     if (( $# )); then echo "Usage: activate-sage" >&2; return 2; fi

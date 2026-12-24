@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+case ${1-} in -h|--help) echo 'Usage: extract ARCHIVE [DIRECTORY] (ZIP or tar, new directory only)'; exit ;; esac
+command -v python3 >/dev/null || { echo 'Missing python3' >&2; exit 127; }
+exec python3 -I "${BASH_SOURCE[0]%/*}/../lib/extract.py" "$@"

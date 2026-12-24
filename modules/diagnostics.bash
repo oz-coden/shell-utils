@@ -29,6 +29,10 @@ shell-utils-doctor() (
     if (( $# )); then echo 'Usage: shell-utils-doctor' >&2; return 2; fi
     printf '[OK]      Bash %s\n' "$BASH_VERSION"
     _shell_utils_probe Git git
+    _shell_utils_probe extract python3
+    _shell_utils_probe disk-usage du sort numfmt
+    _shell_utils_probe top-processes ps awk
+    _shell_utils_probe mkcd mkdir
     _shell_utils_probe system-info uname awk nproc free df
     _shell_utils_probe network-info ip awk
     _shell_utils_probe port-check ss

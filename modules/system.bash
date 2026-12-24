@@ -1,3 +1,6 @@
 _shell_utils_register Linux system-info system-info 'Show OS, CPU, memory and filesystem usage.'
 _shell_utils_register Linux network-info network-info 'Show interfaces, IPv4/IPv6 routes and DNS settings.'
 _shell_utils_register Linux port-check 'port-check PORT' 'List local TCP listeners and unconnected UDP sockets (1-65535).'
+_shell_utils_register Linux disk-usage 'disk-usage [DIRECTORY] [COUNT]' 'Rank immediate subdirectories by disk usage (default: 10).'
+_shell_utils_register Linux top-processes 'top-processes [cpu or memory] [COUNT]' 'Rank processes by average CPU or resident memory (default: 10).'
+_shell_utils_register Linux extract 'extract ARCHIVE [DIRECTORY]' 'Unpack ZIP or tar into a new directory.'

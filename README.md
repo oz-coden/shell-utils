@@ -55,6 +55,18 @@ port-check は該当なしでも照会成功なら 0、不正なポート番号�
 
 診断結果には内部アドレスやマウント先などが含まれる。公開前に内容を確認する。
 
+## ファイルとプロセス
+
+| コマンド | 動作と要件 |
+|---|---|
+| `mkcd "project/src"` | 親ディレクトリも作成し、現在の Bash で移動する。既存のディレクトリにも移動可能。 |
+| `disk-usage [DIR] [COUNT]` | 同一ファイルシステム内で直下のディレクトリを使用量順に表示。既定は現在地の上位10件。GNU coreutils が必要。 |
+| `top-processes cpu 5` | 起動からの平均 CPU 使用率が高い順に5件表示。引数なしでは上位10件。procps と awk が必要。 |
+| `top-processes memory 5` | 常駐メモリ量（RSS、KiB）が大きい順に5件表示。 |
+| `extract ARCHIVE [DIRECTORY]` | Python 3.9 以降の標準ライブラリで ZIP、tar、tar.gz、tar.bz2、tar.xz を内容から判定して展開。 |
+
+`extract data.tar.gz` は現在地に `data.tar.gz.out/` を作る。展開先を指定する例は `extract data.zip results`。既存の展開先、絶対パス、親ディレクトリ参照、リンク、特殊ファイルを拒否する。実行権限や所有者は復元しない。展開サイズに上限はないため、信頼できるアーカイブに使用する。
+
 ## Conda
 
 `conda-status` には `conda` コマンドが必要。環境を切り替える関数には Bash 用の Conda 初期化も必要になる。
@@ -106,7 +118,19 @@ sage-list は認証トークンを含み得る。出力を共有しない。一�
 
 リポジトリのルートで `bash test.bash` を実行する。Conda・SageMath・Jupyter は模擬コマンドを使うため、インストールは不要。
 
+リポジトリのルートから以下の検査を実行できる。GitHub Actions でも push と pull request 時に実行する。通常の利用に ShellCheck は不要。
+
+```bash
+shellcheck -s bash -S warning *.bash modules/*.bash bin/* tests/*.bash
+bash test.bash
+bash tests/integration.bash
+```
+
+結合テストは一時ディレクトリに Git リポジトリ、アーカイブ、テスト用のホームディレクトリを作って実行する。
+
 ## 更新
+
+`shell-utils-update --check` はリモートの main と現在のコミットを比較する。ネットワーク接続が必要。差異があっても自動取得やファイル変更は行わない。差異がある場合も照会自体が成功すれば終了コードは 0。
 
 ```bash
 shell-utils-update
@@ -117,6 +141,10 @@ shell-utils-update
 ローカルの `main` がクリーンで、早送り可能または同一の場合のみ反映する。未追跡ファイル（無視対象を除く）、未コミットの変更、リモートにないコミットがある場合は停止する。自動での退避やリセットは行わない。
 
 更新後は `init.bash` を再読み込みする。他のシェルへの反映や削除された関数の解消には、新しい Bash を開く。
+
+## 読み込みの解除
+
+`shell-utils-uninstall` は削除予定の行を表示する。内容を確認して `shell-utils-uninstall --apply` を実行すると、ホームにバックアップを残して README 記載の3行だけを削除する。Python 3.9 以降が必要。複数の一致、独自の読み込み設定、シンボリックリンクなどは手動で編集する。リポジトリは保持される。解除は新しい Bash から有効になる。
 
 ## License
 
