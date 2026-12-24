@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -u
+case ${1-} in
+    -h|--help) echo 'Usage: network-info'; exit ;;
+esac
+if (( $# )); then echo 'Usage: network-info' >&2; exit 2; fi
+
+status=0
+if command -v ip >/dev/null; then
+    printf 'Interfaces\n'
+    ip -brief address show || status=1
+    for family in 4 6; do
+        printf '\nIPv%s routes\n' "$family"
+        ip "-$family" route show || status=1
+    done
+else
+    echo 'Missing ip (install iproute2)' >&2
+    status=1
+fi
+printf '\nNameservers (/etc/resolv.conf)\n'
+awk '$1 == "nameserver" {print $2}' /etc/resolv.conf || status=1
+if command -v resolvectl >/dev/null; then
+    if dns=$(resolvectl dns 2>/dev/null); then
+        printf '\nResolved DNS\n%s\n' "$dns"
+    fi
+fi
+exit "$status"

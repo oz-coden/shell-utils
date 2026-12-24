@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -eu
+case ${1-} in
+    -h|--help) echo 'Usage: system-info'; exit ;;
+esac
+if (( $# )); then echo 'Usage: system-info' >&2; exit 2; fi
+
+if [[ -r /etc/os-release ]]; then
+    source /etc/os-release
+fi
+printf 'OS: %s\nKernel: %s\n' "${PRETTY_NAME:-Linux}" "$(uname -rm)"
+cpu=$(LC_ALL=C lscpu 2>/dev/null | awk -F ': *' '/^Model name:/ {print $2; exit}')
+if [[ -z $cpu && -r /proc/cpuinfo ]]; then
+    cpu=$(awk -F ": *" "/^model name/ {print \$2; exit}" /proc/cpuinfo)
+fi
+printf 'CPU: %s (%s available threads)\n' "${cpu:-$(uname -m)}" "$(nproc)"
+printf '\nMemory\n'
+free -h
+printf '\nFilesystems\n'
+df -h -x tmpfs -x devtmpfs -x squashfs

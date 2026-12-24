@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -eu
+case ${1-} in
+    -h|--help) echo 'Usage: port-check PORT (TCP listeners and unconnected UDP sockets)'; exit ;;
+esac
+if (( $# != 1 )) || [[ ! $1 =~ ^[1-9][0-9]{0,4}$ ]] || (( $1 > 65535 )); then
+    echo 'Usage: port-check PORT (1-65535)' >&2
+    exit 2
+fi
+if ! command -v ss >/dev/null; then
+    echo 'Missing ss (install iproute2)' >&2
+    exit 1
+fi
+rows=$(ss -H -lntup "sport = :$1") || exit 1
+if [[ -n $rows ]]; then
+    printf '%s\n' "$rows"
+else
+    printf 'No visible TCP listeners or unconnected UDP sockets on port %s.\n' "$1"
+fi
